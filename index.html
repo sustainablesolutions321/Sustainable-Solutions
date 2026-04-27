@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sustainable Solutions — Hyderabad</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--y:#f5d000;--yd:#c9aa00;--bk:#0d0d0d;--dk:#141414;--d2:#1c1c1c;--wh:#ffffff;--gr:#a0a0a0;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--bk);color:var(--wh);font-family:'Outfit',sans-serif;overflow-x:hidden;cursor:none;}
+.cur{width:10px;height:10px;background:var(--y);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .15s;}
+.cur-ring{width:34px;height:34px;border:1.5px solid var(--y);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .35s ease;}
+.page{display:none;min-height:100vh;}.page.active{display:block;}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:74px;background:rgba(13,13,13,0.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(245,208,0,0.12);transition:border-color .3s;}
+.nb{display:flex;align-items:center;gap:12px;cursor:pointer;}
+.nb img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid rgba(245,208,0,0.3);}
+.nb-name{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--wh);line-height:1.2;}
+.nb-name span{color:var(--y);}
+.nl{display:flex;gap:2px;list-style:none;align-items:center;}
+.nl a{text-decoration:none;color:var(--gr);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;font-weight:500;transition:color .3s;padding:7px 12px;border-radius:4px;cursor:pointer;}
+.nl a:hover,.nl a.act{color:var(--y);}
+.nl a.act{background:rgba(245,208,0,0.08);}
+.nl a.nob{background:var(--y)!important;color:var(--bk)!important;font-weight:700!important;border-radius:4px!important;}
+.nl a.nob:hover{background:var(--yd)!important;}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;}
+.ham span{display:block;width:22px;height:2px;background:var(--y);border-radius:2px;transition:all .3s;}
+.mob-menu{display:none;position:fixed;top:74px;left:0;right:0;background:rgba(13,13,13,0.98);border-bottom:1px solid rgba(245,208,0,0.15);z-index:199;padding:16px 28px;flex-direction:column;gap:2px;}
+.mob-menu a{color:var(--gr);font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:11px 0;border-bottom:1px solid rgba(255,255,255,0.04);cursor:pointer;text-decoration:none;display:block;}
+.mob-menu a:hover{color:var(--y);}
+/* HERO BG */
+.hgb{position:absolute;inset:0;background-image:linear-gradient(rgba(245,208,0,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(245,208,0,0.04) 1px,transparent 1px);background-size:60px 60px;animation:gm 20s linear infinite;}
+@keyframes gm{from{transform:translateY(0);}to{transform:translateY(60px);}}
+.hgl{position:absolute;width:650px;height:650px;background:radial-gradient(circle,rgba(245,208,0,0.12) 0%,transparent 65%);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);animation:gp 4s ease-in-out infinite;}
+@keyframes gp{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.7;}50%{transform:translate(-50%,-50%) scale(1.15);opacity:1;}}
+/* BTNS */
+.by{background:var(--y);color:var(--bk);padding:13px 34px;border-radius:4px;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.5px;transition:all .3s;display:inline-block;cursor:pointer;border:none;}
+.by:hover{background:var(--yd);transform:translateY(-3px);box-shadow:0 14px 32px rgba(245,208,0,0.3);}
+.bg{border:1px solid rgba(245,208,0,0.35);color:var(--y);padding:13px 34px;border-radius:4px;text-decoration:none;font-weight:500;font-size:13px;letter-spacing:.5px;transition:all .3s;display:inline-block;cursor:pointer;background:transparent;}
+.bg:hover{background:rgba(245,208,0,0.08);}
+.bd{background:var(--bk);color:var(--y);padding:13px 38px;border-radius:4px;text-decoration:none;font-weight:700;font-size:13px;transition:all .3s;display:inline-block;cursor:pointer;border:none;}
+.bd:hover{background:var(--d2);transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,0.4);}
+/* SECTION */
+.sec{padding:96px 56px;}
+.stag{font-size:10.5px;letter-spacing:3px;text-transform:uppercase;color:var(--y);margin-bottom:13px;display:flex;align-items:center;gap:10px;}
+.stag::before{content:'';width:26px;height:1px;background:var(--y);}
+.stag.c{justify-content:center;}.stag.c::before{display:none;}
+.st{font-family:'Playfair Display',serif;font-size:clamp(28px,3.8vw,50px);font-weight:900;line-height:1.1;color:var(--wh);margin-bottom:16px;}
+.st.c{text-align:center;}
+.sl{font-size:14px;font-weight:300;line-height:1.8;color:var(--gr);max-width:660px;margin-bottom:48px;}
+.sl.c{text-align:center;margin:0 auto 48px;}
+/* PAGE HERO */
+.ph{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 40px 54px;position:relative;overflow:hidden;background:var(--dk);}
+.pht{font-family:'Playfair Display',serif;font-size:clamp(34px,4.8vw,62px);font-weight:900;color:var(--wh);position:relative;z-index:2;margin-bottom:12px;}
+.pht span{color:var(--y);}
+.phs{font-size:14px;color:var(--gr);position:relative;z-index:2;max-width:520px;}
+.phb{position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--y),transparent);}
+/* CARDS */
+.cg3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.cg2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+.card{background:var(--dk);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:30px;transition:all .35s;position:relative;overflow:hidden;}
+.card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--y);transform:scaleX(0);transition:transform .4s;transform-origin:left;}
+.card:hover{border-color:rgba(245,208,0,0.25);transform:translateY(-6px);box-shadow:0 22px 44px rgba(0,0,0,0.4);}
+.card:hover::after{transform:scaleX(1);}
+.ci{width:54px;height:54px;background:rgba(245,208,0,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px;}
+.ct{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--wh);margin-bottom:9px;}
+.cd{font-size:13px;line-height:1.75;color:var(--gr);}
+/* STATS BAR */
+.sbar{background:var(--y);display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;padding:0 40px;}
+.si{padding:26px 14px;text-align:center;flex:1;min-width:110px;border-right:1px solid rgba(0,0,0,0.1);}
+.si:last-child{border-right:none;}
+.sn{font-family:'Playfair Display',serif;font-size:30px;font-weight:900;color:var(--bk);}
+.sl2{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(0,0,0,0.5);margin-top:2px;font-weight:500;}
+/* ANIMATE */
+.au{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease;}
+.au.vis{opacity:1;transform:translateY(0);}
+/* INFO ROW */
+.ir{display:flex;gap:16px;align-items:flex-start;background:var(--dk);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:16px 20px;transition:border-color .3s;margin-bottom:14px;}
+.ir:hover{border-color:rgba(245,208,0,0.25);}
+.iico{width:40px;height:40px;min-width:40px;background:rgba(245,208,0,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;}
+.ilb{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--y);font-weight:600;margin-bottom:3px;}
+.iv{font-size:13px;color:var(--gr);line-height:1.6;}
+.iv a{color:var(--gr);text-decoration:none;}.iv a:hover{color:var(--y);}
+/* REG CARD */
+.rc{background:var(--dk);border:1px solid rgba(245,208,0,0.15);border-radius:12px;padding:30px;}
+.rc h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--y);margin-bottom:20px;padding-bottom:13px;border-bottom:1px solid rgba(245,208,0,0.12);}
+.rr{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04);}
+.rr:last-child{border-bottom:none;}
+.rk{font-size:11px;color:var(--gr);}
+.rv{font-size:12px;color:var(--wh);font-weight:500;}
+/* TEAM */
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;}
+.tc{background:var(--d2);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:26px 18px;text-align:center;transition:all .3s;}
+.tc:hover{border-color:rgba(245,208,0,0.3);transform:translateY(-5px);box-shadow:0 18px 38px rgba(0,0,0,0.3);}
+.tav{width:64px;height:64px;background:linear-gradient(135deg,rgba(245,208,0,0.28),rgba(245,208,0,0.07));border-radius:50%;border:2px solid rgba(245,208,0,0.22);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:22px;}
+.tn{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--wh);margin-bottom:4px;}
+.tr2{font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--y);font-weight:600;}
+/* VMC */
+.vm{background:rgba(245,208,0,0.05);border:1px solid rgba(245,208,0,0.1);border-radius:10px;padding:20px 24px;margin-bottom:16px;transition:all .3s;}
+.vm:hover{background:rgba(245,208,0,0.09);border-color:rgba(245,208,0,0.25);}
+.vm h3{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--y);margin-bottom:7px;}
+.vm p{font-size:13px;line-height:1.75;color:var(--gr);}
+/* CTA */
+.cta{background:var(--y);padding:68px 56px;text-align:center;position:relative;overflow:hidden;}
+.cta::before{content:'SS';font-family:'Playfair Display',serif;font-size:360px;font-weight:900;color:rgba(0,0,0,0.055);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;line-height:1;}
+.cta h2{font-family:'Playfair Display',serif;font-size:clamp(26px,3.8vw,48px);font-weight:900;color:var(--bk);margin-bottom:11px;position:relative;}
+.cta p{font-size:14px;color:rgba(0,0,0,0.55);margin-bottom:32px;position:relative;}
+/* FOOTER */
+footer{background:var(--dk);border-top:1px solid rgba(245,208,0,0.12);padding:40px 56px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;}
+.fb{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.fb img{width:34px;height:34px;border-radius:50%;}
+.fn{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--wh);}
+.fn span{color:var(--y);}
+.fl{display:flex;gap:20px;list-style:none;flex-wrap:wrap;}
+.fl a{color:rgba(255,255,255,0.28);font-size:12px;text-decoration:none;cursor:pointer;transition:color .3s;}
+.fl a:hover{color:var(--y);}
+.fc{font-size:11px;color:rgba(255,255,255,0.2);}
+/* ACCORDION */
+.aci{background:var(--dk);border:1px solid rgba(255,255,255,0.06);border-radius:10px;overflow:hidden;margin-bottom:10px;transition:border-color .3s;}
+.aci:hover{border-color:rgba(245,208,0,0.2);}
+.ach{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;cursor:pointer;}
+.ach h4{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--wh);}
+.aar{color:var(--y);font-size:16px;transition:transform .3s;}
+.aci.open .aar{transform:rotate(180deg);}
+.acb{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;}
+.aci.open .acb{max-height:400px;padding:0 22px 18px;}
+.acb p{font-size:13px;color:var(--gr);line-height:1.75;}
+/* PROJECTS */
+.pjc{background:var(--dk);border:1px solid rgba(255,255,255,0.06);border-radius:12px;overflow:hidden;transition:all .35s;}
+.pjc:hover{border-color:rgba(245,208,0,0.3);transform:translateY(-6px);box-shadow:0 22px 44px rgba(0,0,0,0.4);}
+.pji{height:160px;display:flex;align-items:center;justify-content:center;font-size:50px;background:linear-gradient(135deg,var(--d2),var(--dk));}
+.pjb{padding:22px;}
+.pjtg{font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--y);font-weight:600;margin-bottom:7px;}
+.pjt{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--wh);margin-bottom:7px;}
+.pjd{font-size:12px;color:var(--gr);line-height:1.7;}
+.pjs{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;letter-spacing:1px;text-transform:uppercase;font-weight:600;margin-top:12px;padding:4px 10px;border-radius:100px;}
+.pjs.dn{background:rgba(76,175,80,0.12);color:#4caf50;border:1px solid rgba(76,175,80,0.25);}
+.pjs.og{background:rgba(245,208,0,0.1);color:var(--y);border:1px solid rgba(245,208,0,0.2);}
+.pjs.up{background:rgba(33,150,243,0.1);color:#2196f3;border:1px solid rgba(33,150,243,0.2);}
+/* MEDIA */
+.mc{background:var(--dk);border:1px solid rgba(255,255,255,0.06);border-radius:12px;overflow:hidden;transition:all .3s;cursor:pointer;}
+.mc:hover{border-color:rgba(245,208,0,0.3);transform:translateY(-4px);}
+.mt{height:140px;display:flex;align-items:center;justify-content:center;font-size:38px;background:var(--d2);position:relative;}
+.mtb{position:absolute;top:10px;left:10px;background:var(--y);color:var(--bk);font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;padding:3px 9px;border-radius:100px;}
+.mb2{padding:16px 18px;}
+.md{font-size:9.5px;color:rgba(245,208,0,0.6);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;}
+.mt2{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--wh);line-height:1.35;}
+.mdesc{font-size:11.5px;color:var(--gr);margin-top:5px;line-height:1.6;}
+/* TICKER */
+.tkb{background:var(--dk);border-top:1px solid rgba(245,208,0,0.1);border-bottom:1px solid rgba(245,208,0,0.1);padding:12px 50px;display:flex;align-items:center;gap:18px;overflow:hidden;}
+.tkl{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--y);font-weight:600;white-space:nowrap;padding-right:18px;border-right:1px solid rgba(245,208,0,0.2);}
+.tkt{display:flex;gap:36px;animation:tk 24s linear infinite;white-space:nowrap;}
+@keyframes tk{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.ti{font-size:12px;color:var(--gr);display:flex;align-items:center;gap:7px;}
+.td{width:6px;height:6px;border-radius:50%;background:var(--y);flex-shrink:0;}
+.td.g{background:#4caf50;}.td.b{background:#2196f3;}
+/* ORDER FORM */
+.olay{display:grid;grid-template-columns:1fr 1.1fr;gap:52px;align-items:start;}
+.hsteps{display:flex;flex-direction:column;}
+.hst{display:flex;gap:16px;align-items:flex-start;position:relative;padding-bottom:28px;}
+.hst:last-child{padding-bottom:0;}
+.hsl{position:absolute;left:19px;top:42px;bottom:0;width:2px;background:rgba(245,208,0,0.1);}
+.hst:last-child .hsl{display:none;}
+.hsn{width:38px;height:38px;min-width:38px;background:var(--y);color:var(--bk);border-radius:50%;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;position:relative;z-index:1;}
+.hsc h4{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--wh);margin-bottom:4px;padding-top:7px;}
+.hsc p{font-size:12px;color:var(--gr);line-height:1.6;}
+.ofb{background:var(--dk);border:1px solid rgba(245,208,0,0.15);border-radius:16px;padding:34px;}
+.ofb h3{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:var(--y);margin-bottom:5px;}
+.fsb{font-size:11px;color:var(--gr);margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.06);}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fg{margin-bottom:14px;}
+.fg label{display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--y);font-weight:600;margin-bottom:5px;}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--d2);border:1px solid rgba(255,255,255,0.08);border-radius:7px;padding:10px 13px;color:var(--wh);font-family:'Outfit',sans-serif;font-size:13px;transition:border-color .3s;outline:none;appearance:none;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:rgba(245,208,0,0.45);box-shadow:0 0 0 3px rgba(245,208,0,0.07);}
+.fg select option{background:var(--d2);color:var(--wh);}
+.fg textarea{resize:vertical;min-height:76px;}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,0.18);}
+.subBtn{width:100%;background:var(--y);color:var(--bk);border:none;border-radius:7px;padding:14px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;letter-spacing:.5px;cursor:pointer;transition:all .3s;margin-top:3px;}
+.subBtn:hover{background:var(--yd);transform:translateY(-2px);box-shadow:0 10px 24px rgba(245,208,0,0.3);}
+.osuc{display:none;text-align:center;padding:32px 14px;}
+.sico{width:72px;height:72px;background:rgba(245,208,0,0.1);border:2px solid var(--y);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 18px;animation:pop .5s ease;}
+@keyframes pop{from{transform:scale(0);opacity:0;}to{transform:scale(1);opacity:1;}}
+.oid{display:inline-block;background:rgba(245,208,0,0.1);border:1px solid rgba(245,208,0,0.25);color:var(--y);font-size:12px;font-weight:600;padding:6px 16px;border-radius:100px;margin:9px 0 18px;letter-spacing:1px;}
+/* TRACKER */
+.trw{padding:68px 56px;background:var(--bk);}
+.trgd{display:grid;grid-template-columns:repeat(5,1fr);position:relative;}
+.trgd::before{content:'';position:absolute;top:26px;left:10%;right:10%;height:2px;background:rgba(245,208,0,0.1);z-index:0;}
+.trks{display:flex;flex-direction:column;align-items:center;text-align:center;gap:11px;position:relative;z-index:1;}
+.trki{width:52px;height:52px;background:var(--d2);border:2px solid rgba(245,208,0,0.16);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;transition:all .4s;}
+.trks.dn .trki{background:rgba(245,208,0,0.1);border-color:var(--y);}
+.trks.act .trki{background:var(--y);border-color:var(--y);box-shadow:0 0 20px rgba(245,208,0,0.5);animation:tp 2s infinite;}
+@keyframes tp{0%,100%{box-shadow:0 0 20px rgba(245,208,0,0.4);}50%{box-shadow:0 0 34px rgba(245,208,0,0.7);}}
+.trkl{font-size:11px;font-weight:600;color:var(--gr);}
+.trks.act .trkl{color:var(--y);}
+.trks.dn .trkl{color:rgba(245,208,0,0.6);}
+.trksb{font-size:9.5px;color:rgba(255,255,255,0.2);margin-top:-5px;}
+/* ABOUT LAYOUT */
+.alay{display:grid;grid-template-columns:1fr 1fr;gap:68px;align-items:center;}
+.alb{background:var(--d2);border:1px solid rgba(245,208,0,0.12);border-radius:12px;aspect-ratio:1;max-width:360px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.alb img{width:64%;height:64%;object-fit:contain;filter:drop-shadow(0 0 26px rgba(245,208,0,0.35));}
+.alb::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at center,rgba(245,208,0,0.07) 0%,transparent 70%);}
+.co{position:absolute;width:20px;height:20px;border-color:var(--y);border-style:solid;border-width:0;}
+.co.tl{top:11px;left:11px;border-top-width:2px;border-left-width:2px;}
+.co.tr{top:11px;right:11px;border-top-width:2px;border-right-width:2px;}
+.co.bl{bottom:11px;left:11px;border-bottom-width:2px;border-left-width:2px;}
+.co.br{bottom:11px;right:11px;border-bottom-width:2px;border-right-width:2px;}
+.fbadge{position:absolute;bottom:-16px;right:-16px;background:var(--y);color:var(--bk);border-radius:7px;padding:12px 18px;text-align:center;}
+.fbadge .big{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;display:block;}
+.fbadge .sm{font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;}
+/* CONTACT */
+.clay{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:start;}
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0 18px;}
+  .ham{display:flex;}.nl{display:none;}
+  .sec{padding:60px 22px;}
+  .cg3,.cg2{grid-template-columns:1fr;}
+  .olay,.alay,.clay{grid-template-columns:1fr;gap:32px;}
+  .fr2{grid-template-columns:1fr;}
+  .trgd{grid-template-columns:1fr 1fr;gap:18px;}
+  .trgd::before{display:none;}
+  .trw{padding:52px 22px;}
+  .cta{padding:52px 22px;}
+  footer{flex-direction:column;text-align:center;padding:32px 22px;}
+  .tkb{padding:12px 18px;}
+  .ph{padding:96px 22px 44px;}
+}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="cr"></div>
+
+<!-- NAV -->
+<nav id="mn">
+  <div class="nb" onclick="sp('home')">
+    <img src="ss.png" alt="SS" onerror="this.style.display='none'">
+    <div class="nb-name"><span>Sustainable</span><br>Solutions</div>
+  </div>
+  <ul class="nl" id="nl">
+    <li><a onclick="sp('home')" id="nv-home" class="act">Home</a></li>
+    <li><a onclick="sp('about')" id="nv-about">About</a></li>
+    <li><a onclick="sp('projects')" id="nv-projects">Projects</a></li>
+    <li><a onclick="sp('pubinfo')" id="nv-pubinfo">Public Info</a></li>
+    <li><a onclick="sp('media')" id="nv-media">Media Room</a></li>
+    <li><a onclick="sp('contact')" id="nv-contact">Contact</a></li>
+    <li><a onclick="sp('order')" id="nv-order" class="nob">📦 Order</a></li>
+  </ul>
+  <div class="ham" onclick="tmob()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mob-menu" id="mm">
+  <a onclick="sp('home');tmob()">🏠 Home</a>
+  <a onclick="sp('about');tmob()">ℹ️ About</a>
+  <a onclick="sp('projects');tmob()">🏗️ Projects</a>
+  <a onclick="sp('pubinfo');tmob()">📋 Public Information</a>
+  <a onclick="sp('media');tmob()">📰 Media Room</a>
+  <a onclick="sp('contact');tmob()">📍 Contact Info</a>
+  <a onclick="sp('order');tmob()" style="color:var(--y);font-weight:700;">📦 Place Order</a>
+</div>
+
+<!-- ===== HOME ===== -->
+<div class="page active" id="page-home">
+  <section style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:116px 36px 76px;position:relative;overflow:hidden;">
+    <div class="hgb"></div><div class="hgl"></div>
+    <img src="ss.png" alt="SS" style="width:116px;height:116px;border-radius:50%;border:3px solid rgba(245,208,0,0.4);margin-bottom:30px;position:relative;z-index:2;box-shadow:0 0 38px rgba(245,208,0,0.25);animation:li 1s ease both;" onerror="this.style.display='none'">
+        <h1 style="font-family:'Playfair Display',serif;font-size:clamp(40px,6.2vw,82px);font-weight:900;line-height:1.0;color:var(--wh);position:relative;z-index:2;margin-bottom:9px;"><span style="color:var(--y)">Sustainable</span><br>Solutions</h1>
+    <div style="display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(245,208,0,0.3);color:var(--y);font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;padding:7px 18px;border-radius:100px;margin-bottom:24px;position:relative;z-index:2;"><span style="font-size:7px;animation:bk 1.5s infinite">●</span>Est. 2022 · Hyderabad, Pakistan</div>
+    <p style="font-family:'Playfair Display',serif;font-size:clamp(15px,2.1vw,24px);font-weight:700;font-style:italic;color:var(--gr);margin-bottom:24px;position:relative;z-index:2;">Builders · Developers · Contractors · Suppliers</p>
+    <p style="font-size:14px;font-weight:300;line-height:1.8;color:rgba(255,255,255,0.48);max-width:560px;margin:0 auto 42px;position:relative;z-index:2;">Based in Hyderabad — delivering quality construction, real estate, civil contracting, consultancy and general supply services built on trust and excellence.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2;">
+      <a class="by" onclick="sp('order')">📦 Place an Order</a>
+      <a class="bg" onclick="sp('projects')">View Projects</a>
+      <a class="bg" onclick="sp('contact')">Contact Us</a>
+    </div>
+    <div style="position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gr);z-index:2;">
+      <span>Scroll</span><div style="width:15px;height:15px;border-right:2px solid var(--y);border-bottom:2px solid var(--y);transform:rotate(45deg);animation:sb 1.5s infinite;"></div>
+    </div>
+  </section>
+
+  <div class="sbar">
+    <div class="si"><div class="sn">2022</div><div class="sl2">Founded</div></div>
+    <div class="si"><div class="sn">6+</div><div class="sl2">Services</div></div>
+    <div class="si"><div class="sn">3</div><div class="sl2">Registrations</div></div>
+    <div class="si"><div class="sn">7</div><div class="sl2">Team Members</div></div>
+    <div class="si"><div class="sn">100%</div><div class="sl2">Client Focus</div></div>
+  </div>
+
+  <section class="sec" style="background:var(--dk);">
+    <div class="stag au">What We Do</div>
+    <h2 class="st au">Our Core Services</h2>
+    <p class="sl au">One trusted partner for construction, real estate, supplies and consultancy.</p>
+    <div class="cg3">
+      <div class="card au"><div class="ci">🏗️</div><div class="ct">Construction</div><p class="cd">Quality newly constructed homes and infrastructure — on time, on budget, built to last.</p></div>
+      <div class="card au" style="transition-delay:.08s"><div class="ci">🏠</div><div class="ct">Real Estate</div><p class="cd">Buying & selling Houses, Plots, Flats and Land across Hyderabad and beyond.</p></div>
+      <div class="card au" style="transition-delay:.16s"><div class="ci">📋</div><div class="ct">Consultancy</div><p class="cd">Construction, Forestry, Mapping, Apiculture, Finance, Logistics advisory.</p></div>
+      <div class="card au" style="transition-delay:.08s"><div class="ci">🏛️</div><div class="ct">Civil & Gov. Contracts</div><p class="cd">Civil works, forestry, plantation, demarcation and government contracts.</p></div>
+      <div class="card au" style="transition-delay:.16s"><div class="ci">📦</div><div class="ct">General Order Supply</div><p class="cd">Stationery, IT Hardware, Office Equipment, Furniture, Computer Equipment.</p></div>
+      <div class="card au" style="transition-delay:.24s"><div class="ci">🌿</div><div class="ct">Project Monitoring</div><p class="cd">Monitoring, evaluation & assessment — field surveys, delineation, reviews.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:36px;"><a class="by" onclick="sp('order')">📦 Place an Order Now</a></div>
+  </section>
+
+  <section class="sec" style="background:var(--bk);">
+    <div class="stag c au">Navigate</div>
+    <h2 class="st c au">Explore Our Website</h2>
+    <div class="cg3" style="margin-top:36px;">
+      <div class="card au" style="cursor:pointer;text-align:center;" onclick="sp('about')"><div style="font-size:38px;margin-bottom:12px;">ℹ️</div><div class="ct">About Us</div><p class="cd">Our story, vision, mission and the full team.</p></div>
+      <div class="card au" style="cursor:pointer;text-align:center;transition-delay:.1s" onclick="sp('projects')"><div style="font-size:38px;margin-bottom:12px;">🏗️</div><div class="ct">Projects</div><p class="cd">Completed, ongoing and upcoming projects.</p></div>
+      <div class="card au" style="cursor:pointer;text-align:center;transition-delay:.2s" onclick="sp('pubinfo')"><div style="font-size:38px;margin-bottom:12px;">📋</div><div class="ct">Public Information</div><p class="cd">Policies, registrations and public documents.</p></div>
+      <div class="card au" style="cursor:pointer;text-align:center;" onclick="sp('media')"><div style="font-size:38px;margin-bottom:12px;">📰</div><div class="ct">Media Room</div><p class="cd">News, announcements and press releases.</p></div>
+      <div class="card au" style="cursor:pointer;text-align:center;transition-delay:.1s" onclick="sp('order')"><div style="font-size:38px;margin-bottom:12px;">📦</div><div class="ct">Place an Order</div><p class="cd">Submit orders online — confirmed in 24hrs.</p></div>
+      <div class="card au" style="cursor:pointer;text-align:center;transition-delay:.2s" onclick="sp('contact')"><div style="font-size:38px;margin-bottom:12px;">📍</div><div class="ct">Contact Info</div><p class="cd">Phone, email, address and registration info.</p></div>
+    </div>
+  </section>
+
+  <div class="cta"><h2>Ready to work with us?</h2><p>Call or email — quality service at competitive prices.</p>
+    <a href="tel:+923362832192" class="bd">📞 +92 336 2832192</a>&nbsp;&nbsp;
+    <a class="bd" onclick="sp('order')" style="margin-top:10px;">📦 Order Online</a>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<div class="page" id="page-about">
+  <div class="ph"><div class="hgb" style="opacity:.4;"></div><div class="pht">About <span>Us</span></div><p class="phs">Our story, vision, mission and the people behind Sustainable Solutions.</p><div class="phb"></div></div>
+  <section class="sec" style="background:var(--dk);">
+    <div class="alay">
+      <div style="position:relative;">
+        <div class="alb"><div class="co tl"></div><div class="co tr"></div><div class="co bl"></div><div class="co br"></div>
+          <img src="ss.png" alt="SS Logo" onerror="this.style.opacity='0.2'">
+        </div>
+        <div class="fbadge"><span class="big">2022</span><span class="sm">Founded</span></div>
+      </div>
+      <div>
+        <div class="stag au">Our Story</div>
+        <h2 class="st au">Building Trust,<br>Delivering Quality</h2>
+        <p style="font-size:13.5px;line-height:1.8;color:var(--gr);margin-bottom:24px;" class="au">M/S Sustainable Solutions was established on 2nd December 2022 in Hyderabad, realizing the urgent needs of society. We strive to meet and exceed customers' ever-changing requirements with next-generation technologies and advanced systems — delivering quality services and products at competitively low prices with superior service.</p>
+        <div class="vm au"><h3>🎯 Vision</h3><p>To become one of the leading General Order Supplier Companies nationwide, providing world-class services and surpassing client expectations through consistent project productivity and care.</p></div>
+        <div class="vm au"><h3>🚀 Mission</h3><p>To provide valued clients with the best possible services at the most competitive prices — without compromising quality, attending to every detail to maintain sustainable relationships.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" style="background:var(--bk);">
+    <div class="stag au">Our People</div>
+    <h2 class="st au">Meet the Team</h2>
+    <p class="sl au">Dedicated professionals committed to serving clients with integrity.</p>
+    <div class="tg">
+      <div class="tc au"><div class="tav">👩‍💼</div><div class="tn">Amna Shaikh</div><div class="tr2">CEO</div></div>
+      <div class="tc au" style="transition-delay:.07s"><div class="tav">👨‍💼</div><div class="tn">Abdul Hameed Shaikh</div><div class="tr2">Director</div></div>
+      <div class="tc au" style="transition-delay:.14s"><div class="tav">👨‍💼</div><div class="tn">Abdul Mateen Shaikh</div><div class="tr2">Manager</div></div>
+      <div class="tc au" style="transition-delay:.21s"><div class="tav">👩‍💼</div><div class="tn">Javeria Aara</div><div class="tr2">Team Lead</div></div>
+      <div class="tc au" style="transition-delay:.28s"><div class="tav">👩‍💼</div><div class="tn">Navera Aara</div><div class="tr2">Executive</div></div>
+      <div class="tc au" style="transition-delay:.35s"><div class="tav">👨‍💼</div><div class="tn">Ubedullah</div><div class="tr2">Office Assistant</div></div>
+      <div class="tc au" style="transition-delay:.42s"><div class="tav">👨‍💼</div><div class="tn">Qadeer Ahmed</div><div class="tr2">Procurement Assistant</div></div>
+    </div>
+  </section>
+  <div class="cta"><h2>Work with our team?</h2><p>Reach out and let's discuss your requirements.</p>
+    <a class="bd" onclick="sp('contact')">📍 Contact Info</a>&nbsp;&nbsp;<a class="bd" onclick="sp('order')">📦 Place Order</a>
+  </div>
+</div>
+
+<!-- ===== PROJECTS ===== -->
+<div class="page" id="page-projects">
+  <div class="ph"><div class="hgb" style="opacity:.4;"></div><div class="pht">Our <span>Projects</span></div><p class="phs">A track record of quality delivery across construction, supply and government contracts.</p><div class="phb"></div></div>
+  <section class="sec" style="background:var(--dk);">
+    <div class="stag au">✓ Completed</div><h2 class="st au">Completed Projects</h2>
+    <div class="cg3" style="margin-bottom:56px;">
+      <div class="pjc au"><div class="pji">🏢</div><div class="pjb"><div class="pjtg">General Order Supply</div><div class="pjt">Government Office Stationery Supply</div><p class="pjd">Bulk stationery and office supplies delivered to a government department in Latifabad, Hyderabad.</p><div class="pjs dn">✓ Completed</div></div></div>
+      <div class="pjc au" style="transition-delay:.08s"><div class="pji">💻</div><div class="pjb"><div class="pjtg">IT Hardware</div><div class="pjt">Computer Equipment Supply — 20 Units</div><p class="pjd">Supplied and installed 20 computer units with accessories for a corporate client in Hyderabad.</p><div class="pjs dn">✓ Completed</div></div></div>
+      <div class="pjc au" style="transition-delay:.16s"><div class="pji">🌿</div><div class="pjb"><div class="pjtg">Forestry & Plantation</div><div class="pjt">Tree Plantation Drive — Gov. Contract</div><p class="pjd">Plantation and demarcation executed under government contract with full documentation.</p><div class="pjs dn">✓ Completed</div></div></div>
+      <div class="pjc au"><div class="pji">🪑</div><div class="pjb"><div class="pjtg">Furniture Supply</div><div class="pjt">Office Furniture Setup — Corporate</div><p class="pjd">Full office furniture supply and setup including desks, chairs, shelving and conference furniture.</p><div class="pjs dn">✓ Completed</div></div></div>
+      <div class="pjc au" style="transition-delay:.08s"><div class="pji">🏗️</div><div class="pjb"><div class="pjtg">Construction</div><div class="pjt">Residential Home Construction</div><p class="pjd">Newly constructed residential unit delivered with quality materials, on time and within budget.</p><div class="pjs dn">✓ Completed</div></div></div>
+      <div class="pjc au" style="transition-delay:.16s"><div class="pji">📊</div><div class="pjb"><div class="pjtg">Monitoring & Evaluation</div><div class="pjt">Project Assessment — Field Survey</div><p class="pjd">Evaluation and Google mapping delineation for a regional development project.</p><div class="pjs dn">✓ Completed</div></div></div>
+    </div>
+    <div class="stag au">⚙ Ongoing</div><h2 class="st au">Current Projects</h2>
+    <div class="cg3" style="margin-bottom:56px;">
+      <div class="pjc au"><div class="pji">🗺️</div><div class="pjb"><div class="pjtg">GIS</div><div class="pjt">Geographical Information System</div><p class="pjd">Geographical data analysis, mapping, and spatial visualization for urban and regional planning.</p><div class="pjs og">⚙ Ongoing</div></div></div>
+      <div class="pjc au" style="transition-delay:.08s"><div class="pji">📦</div><div class="pjb"><div class="pjtg">Promotional Material</div><div class="pjt">Branded Promo Material Design & Supply</div><p class="pjd">Designing and producing branded promotional materials for a corporate client's campaign.</p><div class="pjs og">⚙ Ongoing</div></div></div>
+      <div class="pjc au" style="transition-delay:.16s"><div class="pji">🏛️</div><div class="pjb"><div class="pjtg">Civil Contract</div><div class="pjt">Civil Infrastructure — Gov. Tender</div><p class="pjd">Executing civil construction work under an active government tender in Hyderabad district.</p><div class="pjs og">⚙ Ongoing</div></div></div>
+    </div>
+    <div class="stag au">◎ Upcoming</div><h2 class="st au">Upcoming Projects</h2>
+    <div class="cg3">
+      <div class="pjc au"><div class="pji">🌐</div><div class="pjb"><div class="pjtg">Digital</div><div class="pjt">Online Ordering & Delivery Platform</div><p class="pjd">Launching a dedicated digital platform for clients to order supplies and track deliveries online.</p><div class="pjs up">◎ Upcoming</div></div></div>
+      <div class="pjc au" style="transition-delay:.08s"><div class="pji">🏢</div><div class="pjb"><div class="pjtg">Construction</div><div class="pjt">Commercial Building Project</div><p class="pjd">Planning phase underway for a commercial building construction contract in central Hyderabad.</p><div class="pjs up">◎ Upcoming</div></div></div>
+      <div class="pjc au" style="transition-delay:.16s"><div class="pji">🌱</div><div class="pjb"><div class="pjtg">Apiculture</div><div class="pjt">Beekeeping Training Program</div><p class="pjd">Training program on Apiculture techniques for rural communities — in partnership with local bodies.</p><div class="pjs up">◎ Upcoming</div></div></div>
+    </div>
+  </section>
+  <div class="cta"><h2>Have a project in mind?</h2><p>Let's discuss your requirements and deliver exceptional results.</p><a class="bd" onclick="sp('contact')">Get in Touch</a></div>
+</div>
+
+<!-- ===== PUBLIC INFO ===== -->
+<div class="page" id="page-pubinfo">
+  <div class="ph"><div class="hgb" style="opacity:.4;"></div><div class="pht">Public <span>Information</span></div><p class="phs">Transparency, registrations, policies and documents for clients and partners.</p><div class="phb"></div></div>
+  <section class="sec" style="background:var(--dk);">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:44px;">
+      <div>
+        <div class="stag au">Official Records</div>
+        <h2 class="st au" style="font-size:clamp(22px,3vw,34px);">Company Registrations</h2>
+        <div class="rc au">
+          <h3>📄 Registration Details</h3>
+          <div class="rr"><span class="rk">Company Name</span><span class="rv">M/S Sustainable Solutions</span></div>
+          <div class="rr"><span class="rk">Contact Person</span><span class="rv">Amna Shaikh (CEO)</span></div>
+          <div class="rr"><span class="rk">CNIC No.</span><span class="rv">45203-0348991-0</span></div>
+          <div class="rr"><span class="rk">FBR Registration</span><span class="rv">4520303489910</span></div>
+          <div class="rr"><span class="rk">SRB Registration</span><span class="rv">S6558547-4</span></div>
+          <div class="rr"><span class="rk">Established</span><span class="rv">2nd December, 2022</span></div>
+          <div class="rr"><span class="rk">Location</span><span class="rv">Hyderabad, Sindh</span></div>
+          <div class="rr"><span class="rk">Business Type</span><span class="rv">General Order Supplier / Contractor</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="stag au">Scope</div>
+        <h2 class="st au" style="font-size:clamp(22px,3vw,34px);">Business Categories</h2>
+        <div class="au">
+          <div class="ir"><div class="iico">🏗️</div><div><div class="ilb">Construction & Civil</div><div class="iv">Builders, Developers, Civil Contractors, Govt. Works</div></div></div>
+          <div class="ir"><div class="iico">🏠</div><div><div class="ilb">Real Estate</div><div class="iv">Houses, Plots, Flats, Land — Buy & Sell</div></div></div>
+          <div class="ir"><div class="iico">📋</div><div><div class="ilb">Consultancy</div><div class="iv">Construction, Forestry, Mapping, Finance, Logistics</div></div></div>
+          <div class="ir"><div class="iico">📦</div><div><div class="ilb">General Order Supply</div><div class="iv">Stationery, IT Hardware, Furniture, Office Supplies</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" style="background:var(--bk);">
+    <div class="stag au">Policies</div>
+    <h2 class="st au">Public Policies & Guidelines</h2>
+    <p class="sl au">Click any item to expand details.</p>
+    <div class="au">
+      <div class="aci open"><div class="ach" onclick="tacc(this)"><h4>📦 Procurement Policy</h4><span class="aar">▾</span></div><div class="acb"><p>M/S Sustainable Solutions follows a transparent procurement process. All orders are confirmed via phone or email before processing. We source from certified vendors and maintain quality checks at every stage. Government contracts follow official tender procedures.</p></div></div>
+      <div class="aci"><div class="ach" onclick="tacc(this)"><h4>🔒 Privacy & Data Policy</h4><span class="aar">▾</span></div><div class="acb"><p>We collect only the information necessary to process orders and enquiries. Client data including names, phone numbers and addresses are kept strictly confidential and never shared with third parties.</p></div></div>
+      <div class="aci"><div class="ach" onclick="tacc(this)"><h4>🤝 Code of Conduct</h4><span class="aar">▾</span></div><div class="acb"><p>All employees must maintain the highest professional standards — honesty, fairness and respect for all clients, partners and community members. Corruption and conflicts of interest are strictly prohibited.</p></div></div>
+      <div class="aci"><div class="ach" onclick="tacc(this)"><h4>🔄 Returns & Complaints Policy</h4><span class="aar">▾</span></div><div class="acb"><p>If a delivered product doesn't match specifications, clients may raise a complaint within 48 hours. We investigate all complaints and provide a resolution — replacement, credit or fix — within 5 working days.</p></div></div>
+      <div class="aci"><div class="ach" onclick="tacc(this)"><h4>🌿 Environmental Commitment</h4><span class="aar">▾</span></div><div class="acb"><p>Sustainability is at our core. We are committed to environmentally responsible practices — sourcing eco-friendly materials where possible and supporting forestry and plantation initiatives through our contracting work.</p></div></div>
+      <div class="aci"><div class="ach" onclick="tacc(this)"><h4>📑 Tax & Compliance</h4><span class="aar">▾</span></div><div class="acb"><p>Fully registered with FBR (Reg: 4520303489910) and SRB (Reg: S6558547-4). Compliant with all applicable tax laws — we issue proper receipts and documentation for all transactions.</p></div></div>
+    </div>
+  </section>
+  <div class="cta"><h2>Questions about our policies?</h2><p>Contact us directly for any clarifications or document requests.</p><a class="bd" onclick="sp('contact')">📍 Contact Info</a></div>
+</div>
+
+<!-- ===== MEDIA ROOM ===== -->
+<div class="page" id="page-media">
+  <div class="ph"><div class="hgb" style="opacity:.4;"></div><div class="pht">Media <span>Room</span></div><p class="phs">Latest news, announcements, press releases and company updates.</p><div class="phb"></div></div>
+  <section class="sec" style="background:var(--dk);">
+    <div class="stag au">Latest</div><h2 class="st au">News & Announcements</h2>
+    <div class="cg3 au">
+      <div class="mc"><div class="mt">🎉<div class="mtb">Announcement</div></div><div class="mb2"><div class="md">December 2022</div><div class="mt2">M/S Sustainable Solutions Officially Launches</div><p class="mdesc">We are proud to announce the official establishment of M/S Sustainable Solutions — a new multi-service company serving Hyderabad.</p></div></div>
+      <div class="mc"><div class="mt">📦<div class="mtb">Update</div></div><div class="mb2"><div class="md">2023</div><div class="mt2">General Order Supply Services Now Active</div><p class="mdesc">Our procurement and supply division is now fully operational — providing stationery, IT equipment, furniture and office supplies.</p></div></div>
+      <div class="mc"><div class="mt">🌿<div class="mtb">Project</div></div><div class="mb2"><div class="md">2023</div><div class="mt2">First Government Forestry Contract Awarded</div><p class="mdesc">M/S Sustainable Solutions successfully secured and completed its first government forestry and plantation contract.</p></div></div>
+      <div class="mc"><div class="mt">🏗️<div class="mtb">Service</div></div><div class="mb2"><div class="md">2024</div><div class="mt2">Construction Division Expanded</div><p class="mdesc">We expanded our construction services to include residential and commercial projects in Latifabad and surrounding areas.</p></div></div>
+      <div class="mc"><div class="mt">🌐<div class="mtb">Digital</div></div><div class="mb2"><div class="md">2024</div><div class="mt2">Official Website & Online Order System Launched</div><p class="mdesc">Clients can now place orders, track deliveries and access company information through our official website.</p></div></div>
+      <div class="mc"><div class="mt">📋<div class="mtb">Notice</div></div><div class="mb2"><div class="md">2024</div><div class="mt2">FBR & SRB Compliance Confirmed</div><p class="mdesc">M/S Sustainable Solutions reconfirms full tax compliance with FBR and SRB registrations active and current.</p></div></div>
+    </div>
+  </section>
+  <section class="sec" style="background:var(--bk);">
+    <div class="stag au">Downloads</div><h2 class="st au">Public Documents</h2>
+    <div class="cg3">
+      <div class="card au" style="display:flex;flex-direction:column;gap:10px;"><div class="ci">📄</div><div class="ct">Company Profile</div><p class="cd">Full company profile including services, contact details and registration information.</p><a class="bg" style="font-size:11px;padding:9px 18px;margin-top:auto;" onclick="sp('contact')">Request Copy</a></div>
+      <div class="card au" style="display:flex;flex-direction:column;gap:10px;transition-delay:.1s"><div class="ci">📋</div><div class="ct">Service Catalogue</div><p class="cd">Detailed catalogue of all supply and service offerings with pricing guidelines.</p><a class="bg" style="font-size:11px;padding:9px 18px;margin-top:auto;" onclick="sp('contact')">Request via Contact</a></div>
+      <div class="card au" style="display:flex;flex-direction:column;gap:10px;transition-delay:.2s"><div class="ci">📜</div><div class="ct">Registration Certificates</div><p class="cd">FBR and SRB registration certificates available upon request for procurement.</p><a class="bg" style="font-size:11px;padding:9px 18px;margin-top:auto;" onclick="sp('contact')">Request via Contact</a></div>
+    </div>
+  </section>
+  <div class="cta"><h2>Media Enquiries?</h2><p>For press releases or media queries, contact our team directly.</p><a href="mailto:sustainablesolution.321@gmail.com" class="bd">✉️ sustainablesolution.321@gmail.com</a></div>
+</div>
+
+<!-- ===== CONTACT ===== -->
+<div class="page" id="page-contact">
+  <div class="ph"><div class="hgb" style="opacity:.4;"></div><div class="pht">Contact <span>Info</span></div><p class="phs">Reach us by phone, email or visit our office in Hyderabad.</p><div class="phb"></div></div>
+  <section class="sec" style="background:var(--dk);">
+    <div class="clay">
+      <div>
+        <div class="stag au">Get in Touch</div>
+        <h2 class="st au">We'd Love to Hear From You</h2>
+        <p style="font-size:13.5px;color:var(--gr);line-height:1.8;margin-bottom:24px;" class="au">Contact us for any service enquiries, order requests, or general questions. Our team is ready to assist you.</p>
+        <div class="au">
+          <div class="ir"><div class="iico">👤</div><div><div class="ilb">Contact Person</div><div class="iv">Amna Shaikh — CEO</div></div></div>
+          <div class="ir"><div class="iico">📞</div><div><div class="ilb">Phone</div><div class="iv"><a href="tel:+923362832192">+92 336 2832192</a></div></div></div>
+          <div class="ir"><div class="iico">✉️</div><div><div class="ilb">Email</div><div class="iv"><a href="mailto:sustainablesolution.321@gmail.com">sustainablesolution.321@gmail.com</a></div></div></div>
+          <div class="ir"><div class="iico">📍</div><div><div class="ilb">Address</div><div class="iv">B-122, Indus Bungalows, Mir Hassanabad Phase-1,<br>Latifabad, Hyderabad, Sindh</div></div></div>
+          <div class="ir"><div class="iico">🕒</div><div><div class="ilb">Working Hours</div><div class="iv">Mon – Sat: 9:00 AM – 6:00 PM<br>Sunday: By Appointment</div></div></div>
+        </div>
+        <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;" class="au">
+          <a href="tel:+923362832192" class="by">📞 Call Now</a>
+          <a href="mailto:sustainablesolution.321@gmail.com" class="bg">✉️ Email Us</a>
+          <a class="bg" onclick="sp('order')">📦 Place Order</a>
+        </div>
+      </div>
+      <div class="au">
+        <div class="rc" style="margin-bottom:18px;">
+          <h3>📄 Registration Details</h3>
+          <div class="rr"><span class="rk">CNIC No.</span><span class="rv">45203-0348991-0</span></div>
+          <div class="rr"><span class="rk">FBR Registration</span><span class="rv">4520303489910</span></div>
+          <div class="rr"><span class="rk">SRB Registration</span><span class="rv">S6558547-4</span></div>
+          <div class="rr"><span class="rk">Established</span><span class="rv">2nd December, 2022</span></div>
+          <div class="rr"><span class="rk">City</span><span class="rv">Hyderabad, Sindh, Pakistan</span></div>
+        </div>
+        <div style="background:var(--d2);border:1px solid rgba(245,208,0,0.1);border-radius:12px;padding:26px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--y);margin-bottom:18px;">Quick Enquiry</h3>
+          <div class="fg"><label>Your Name</label><input type="text" id="cn" placeholder="Full name"></div>
+          <div class="fg"><label>Phone</label><input type="tel" id="cp" placeholder="+92 3XX XXXXXXX"></div>
+          <div class="fg"><label>Message</label><textarea id="cm" placeholder="Your enquiry..."></textarea></div>
+          <button class="subBtn" onclick="sendEnq()">Send Enquiry</button>
+          <div id="enqOk" style="display:none;text-align:center;padding:14px;color:var(--y);font-weight:600;font-size:13px;">✅ Enquiry sent! We'll contact you shortly.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== ORDER ===== -->
+<div class="page" id="page-order">
+  <div class="ph"><div class="hgb" style="opacity:.4;"></div><div class="pht">Place an <span>Order</span></div><p class="phs">Fill the form below — our team confirms within 24 hours.</p><div class="phb"></div></div>
+  <div class="tkb">
+    <div class="tkl">🔴 Live Orders</div>
+    <div class="tkt">
+      <div class="ti"><div class="td g"></div>Office Supplies delivered — Hyderabad ✓</div>
+      <div class="ti"><div class="td"></div>IT Hardware in processing — Govt. Dept.</div>
+      <div class="ti"><div class="td b"></div>Construction consultation booked</div>
+      <div class="ti"><div class="td g"></div>Stationery bundle dispatched — Latifabad ✓</div>
+      <div class="ti"><div class="td"></div>Real Estate inquiry received</div>
+      <div class="ti"><div class="td g"></div>Furniture order completed ✓</div>
+      <div class="ti"><div class="td b"></div>Civil contract documentation in review</div>
+      <div class="ti"><div class="td"></div>Computer Equipment order confirmed — 5 units</div>
+      <div class="ti"><div class="td g"></div>Office Supplies delivered — Hyderabad ✓</div>
+      <div class="ti"><div class="td"></div>IT Hardware in processing — Govt. Dept.</div>
+      <div class="ti"><div class="td b"></div>Construction consultation booked</div>
+      <div class="ti"><div class="td g"></div>Stationery bundle dispatched — Latifabad ✓</div>
+      <div class="ti"><div class="td"></div>Real Estate inquiry received</div>
+      <div class="ti"><div class="td g"></div>Furniture order completed ✓</div>
+      <div class="ti"><div class="td b"></div>Civil contract documentation in review</div>
+      <div class="ti"><div class="td"></div>Computer Equipment order confirmed — 5 units</div>
+    </div>
+  </div>
+  <section class="sec" style="background:var(--dk);">
+    <div class="olay">
+      <div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:21px;color:var(--wh);margin-bottom:26px;font-weight:700;" class="au">How It Works</h3>
+        <div class="hsteps">
+          <div class="hst au"><div class="hsn">1</div><div class="hsl"></div><div class="hsc"><h4>Place Your Order</h4><p>Fill the form with service type, quantity and requirements. Takes 2 minutes.</p></div></div>
+          <div class="hst au" style="transition-delay:.1s"><div class="hsn">2</div><div class="hsl"></div><div class="hsc"><h4>Confirmation Call</h4><p>Our team calls within 24 hours to confirm details and provide a quote.</p></div></div>
+          <div class="hst au" style="transition-delay:.2s"><div class="hsn">3</div><div class="hsl"></div><div class="hsc"><h4>Order Processing</h4><p>Your order enters processing — we source, prepare and quality-check everything.</p></div></div>
+          <div class="hst au" style="transition-delay:.3s"><div class="hsn">4</div><div class="hsl"></div><div class="hsc"><h4>Delivery / Execution</h4><p>Supplies delivered to your address, or services begin at your site — on time.</p></div></div>
+          <div class="hst au" style="transition-delay:.4s"><div class="hsn">5</div><div class="hsl"></div><div class="hsc"><h4>Completion & Feedback</h4><p>We follow up to ensure 100% satisfaction and provide all documentation.</p></div></div>
+        </div>
+      </div>
+      <div class="ofb au">
+        <h3>📦 Place an Order</h3>
+        <p class="fsb">Free consultation · Confirmed within 24 hours · Competitive pricing</p>
+        <div id="oForm">
+          <div class="fr2">
+            <div class="fg"><label>Full Name *</label><input type="text" id="fn" placeholder="Your full name"></div>
+            <div class="fg"><label>Phone *</label><input type="tel" id="fp" placeholder="+92 3XX XXXXXXX"></div>
+          </div>
+          <div class="fg"><label>Email</label><input type="email" id="fe" placeholder="your@email.com"></div>
+          <div class="fg"><label>Service / Order Type *</label>
+            <select id="fs">
+              <option value="" disabled selected>Select a service...</option>
+              <optgroup label="General Order Supply">
+                <option>Stationery</option><option>IT Hardware</option><option>Office Supplies</option>
+                <option>Computer Equipment</option><option>Office Equipment</option>
+                <option>Furniture</option><option>Promotional Material with Design</option>
+              </optgroup>
+              <optgroup label="Professional Services">
+                <option>Construction</option><option>Real Estate</option><option>Consultancy</option>
+                <option>Civil / Government Contract</option><option>Project Monitoring & Evaluation</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="fr2">
+            <div class="fg"><label>Quantity / Units</label><input type="text" id="fq" placeholder="e.g. 10 units"></div>
+            <div class="fg"><label>Urgency</label><select id="fu"><option>Normal (3–5 days)</option><option>Urgent (1–2 days)</option><option>Scheduled (specific date)</option></select></div>
+          </div>
+          <div class="fg"><label>Delivery Address</label><input type="text" id="fa" placeholder="Your address in Hyderabad"></div>
+          <div class="fg"><label>Additional Requirements</label><textarea id="fo" placeholder="Any specifications or questions..."></textarea></div>
+          <button class="subBtn" onclick="subOrder()">🛒 Submit Order Request</button>
+        </div>
+        <div class="osuc" id="oSuc">
+          <div class="sico">✅</div>
+          <h3 style="font-family:'Playfair Display',serif;font-size:20px;color:var(--y);margin-bottom:8px;">Order Received!</h3>
+          <p style="font-size:13px;color:var(--gr);line-height:1.7;">Your order has been submitted successfully.</p>
+          <div class="oid" id="oId">Order ID: SS-0000</div>
+          <p style="font-size:12px;color:var(--gr);">We'll call <strong id="oPh" style="color:var(--wh);"></strong> within 24 hours.</p>
+          <button class="subBtn" style="background:transparent;border:1px solid rgba(245,208,0,0.3);color:var(--y);margin-top:18px;" onclick="resetOrd()">Place Another Order</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="trw">
+    <div style="text-align:center;margin-bottom:44px;">
+      <div class="stag c au">Order Journey</div>
+      <h2 class="st c au">Track Your Order Status</h2>
+    </div>
+    <div class="trgd au">
+      <div class="trks dn"><div class="trki">📝</div><div class="trkl">Order Placed</div><div class="trksb">Request received</div></div>
+      <div class="trks dn"><div class="trki">📞</div><div class="trkl">Confirmation</div><div class="trksb">Team calls you</div></div>
+      <div class="trks act"><div class="trki">⚙️</div><div class="trkl">Processing</div><div class="trksb">Being prepared</div></div>
+      <div class="trks"><div class="trki">🚚</div><div class="trkl">Out for Delivery</div><div class="trksb">On the way</div></div>
+      <div class="trks"><div class="trki">🎉</div><div class="trkl">Completed</div><div class="trksb">Delivered ✓</div></div>
+    </div>
+  </div>
+  <div class="cta"><h2>Prefer to call directly?</h2><p>Our team is available 6 days a week for any enquiry.</p><a href="tel:+923362832192" class="bd">📞 +92 336 2832192</a></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fb" onclick="sp('home')">
+    <img src="ss.png" alt="SS" onerror="this.style.display='none'">
+    <div class="fn">M/S <span>Sustainable</span> Solutions</div>
+  </div>
+  <ul class="fl">
+    <li><a onclick="sp('home')">Home</a></li>
+    <li><a onclick="sp('about')">About</a></li>
+    <li><a onclick="sp('projects')">Projects</a></li>
+    <li><a onclick="sp('pubinfo')">Public Info</a></li>
+    <li><a onclick="sp('media')">Media Room</a></li>
+    <li><a onclick="sp('contact')">Contact</a></li>
+    <li><a onclick="sp('order')">Place Order</a></li>
+  </ul>
+  <div class="fc">© 2024 M/S Sustainable Solutions, Hyderabad. All rights reserved.</div>
+</footer>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cur'),cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function a(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(a);})();
+document.addEventListener('mouseover',e=>{const t=e.target.closest('a,button,[onclick],.card,.tc,.pjc,.mc');cur.style.transform=t?'translate(-50%,-50%) scale(2.5)':'translate(-50%,-50%) scale(1)';cr.style.transform=t?'translate(-50%,-50%) scale(1.5)':'translate(-50%,-50%) scale(1)';});
+
+// PAGE NAV
+const pgs=['home','about','projects','pubinfo','media','contact','order'];
+function sp(id){
+  pgs.forEach(p=>{
+    const el=document.getElementById('page-'+p);if(el)el.classList.remove('active');
+    const nv=document.getElementById('nv-'+p);if(nv)nv.classList.remove('act');
+  });
+  const pg=document.getElementById('page-'+id);if(pg)pg.classList.add('active');
+  const nv=document.getElementById('nv-'+id);if(nv)nv.classList.add('act');
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>{
+    document.querySelectorAll('#page-'+id+' .au').forEach(el=>{el.classList.remove('vis');});
+    setTimeout(()=>document.querySelectorAll('#page-'+id+' .au').forEach(el=>obs.observe(el)),60);
+  },60);
+}
+
+// MOBILE MENU
+function tmob(){const m=document.getElementById('mm');m.style.display=m.style.display==='flex'?'none':'flex';}
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis');});},{threshold:.1});
+document.querySelectorAll('.au').forEach(el=>obs.observe(el));
+
+// NAV BORDER
+window.addEventListener('scroll',()=>{document.getElementById('mn').style.borderBottomColor=window.scrollY>38?'rgba(245,208,0,0.28)':'rgba(245,208,0,0.12)';});
+
+// ACCORDION
+function tacc(h){h.parentElement.classList.toggle('open');}
+
+// ORDER FORM
+function subOrder(){
+  const n=document.getElementById('fn').value.trim();
+  const p=document.getElementById('fp').value.trim();
+  const s=document.getElementById('fs').value;
+  if(!n||!p||!s){
+    [['fn',n],['fp',p],['fs',s]].forEach(([id,v])=>{if(!v){const el=document.getElementById(id);el.style.borderColor='#ef5350';el.style.boxShadow='0 0 0 3px rgba(239,83,80,0.15)';setTimeout(()=>{el.style.borderColor='';el.style.boxShadow='';},2000);}});
+    return;
+  }
+  document.getElementById('oId').textContent='Order ID: SS-'+Math.floor(1000+Math.random()*9000);
+  document.getElementById('oPh').textContent=p;
+  document.getElementById('oForm').style.display='none';
+  document.getElementById('oSuc').style.display='block';
+}
+function resetOrd(){
+  ['fn','fp','fe','fq','fa','fo'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('fs').selectedIndex=0;
+  document.getElementById('oForm').style.display='block';
+  document.getElementById('oSuc').style.display='none';
+}
+
+// ENQUIRY
+function sendEnq(){
+  const n=document.getElementById('cn').value.trim();
+  const p=document.getElementById('cp').value.trim();
+  if(!n||!p){alert('Please enter your name and phone number.');return;}
+  document.getElementById('enqOk').style.display='block';
+  document.getElementById('cn').value='';document.getElementById('cp').value='';document.getElementById('cm').value='';
+  setTimeout(()=>document.getElementById('enqOk').style.display='none',5000);
+}
+
+// KEYFRAME INJECTION
+const s=document.createElement('style');
+s.textContent=`@keyframes bk{0%,100%{opacity:1}50%{opacity:.3}}@keyframes sb{0%,100%{transform:rotate(45deg) translateY(0);opacity:.5}50%{transform:rotate(45deg) translateY(5px);opacity:1}}@keyframes li{from{opacity:0;transform:scale(.7) rotate(-10deg);}to{opacity:1;transform:scale(1) rotate(0);}}`;
+document.head.appendChild(s);
+</script>
+</body>
+</html>
